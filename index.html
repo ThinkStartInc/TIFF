@@ -1,46 +1,172 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>TIFF 50 Tracker – Home</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TIFF BYD 2026 | By Your Design</title>
+  <meta name="description" content="Build a personalized path through TIFF 2026 with independent editorial guidance from Mohit's Movies.">
+  <meta name="theme-color" content="#ff3d00">
+  <meta property="og:title" content="TIFF BYD 2026 | By Your Design">
+  <meta property="og:description" content="Your festival. Built around you. Independent TIFF 2026 curation by @mohitsmovies.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-    <h1>TIFF 50 – Sept 4–14, 2025</h1>
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="films.html">Films & Schedule</a>
-        <a href="coverage.html">Coverage</a>
-        <a href="mylist.html">My List</a>
+  <div class="grain"></div>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="TIFF BYD home">
+      <span class="brand-mark">TIFF</span><span>BYD</span><small>2026</small>
+    </a>
+    <nav aria-label="Primary navigation">
+      <a href="#design">Design My TIFF</a>
+      <a href="#cut">Mohit's Cut</a>
+      <a href="#signals">Festival Radar</a>
     </nav>
-    <div id="countdown" class="countdown"></div>
-</header>
-<main>
-    <section class="hero">
-        <h2>Welcome to TIFF 50</h2>
-        <p>Explore selected films and articles from the Toronto International Film Festival’s 50th edition.</p>
+    <button class="saved-button" id="savedButton" type="button">Saved <span id="savedCount">0</span></button>
+  </header>
+
+  <main id="top">
+    <section class="hero section-shell">
+      <div class="hero-copy">
+        <p class="eyebrow">Independent festival intelligence by @mohitsmovies</p>
+        <h1>Your festival.<br><em>Built around you.</em></h1>
+        <p class="hero-intro">Skip the endless scroll. Choose what matters to you and build a smarter path through TIFF 2026, from essential premieres to Canadian discoveries and the industry stories behind the screen.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#design">Design My TIFF</a>
+          <a class="button ghost" href="#cut">See Mohit's Picks</a>
+        </div>
+        <p class="disclaimer">Independent editorial coverage. Not affiliated with the Toronto International Film Festival.</p>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="poster poster-one"><span>THE<br>DISCOVERY</span><small>01</small></div>
+        <div class="poster poster-two"><span>CANADA<br>NOW</span><small>02</small></div>
+        <div class="poster poster-three"><span>FUTURE<br>OF FILM</span><small>03</small></div>
+        <div class="orbit-text">CURATED • PERSONAL • LIVE •</div>
+      </div>
     </section>
-    <section class="strip" id="featured-coverage">
-        <h3>Featured Coverage</h3>
-        <div class="cards" id="featured-cards"></div>
+
+    <section class="ticker" aria-label="Festival themes">
+      <div>PREMIERES · CANADIAN CINEMA · SOUTH ASIAN VOICES · INDUSTRY SIGNALS · HIDDEN GEMS · FUTURE OF FILM ·</div>
     </section>
-    <section class="strip" id="international-spotlight">
-        <h3>International Spotlight</h3>
-        <div class="cards" id="international-cards"></div>
+
+    <section class="section-shell design-section" id="design">
+      <div class="section-heading">
+        <p class="eyebrow">TIFF BYD</p>
+        <h2>What do you want from the festival?</h2>
+        <p>Make a few choices. We will reshape the guide around your time, interests and appetite for discovery.</p>
+      </div>
+
+      <form id="tiffBuilder" class="builder">
+        <fieldset>
+          <legend>1. Choose your signals</legend>
+          <div class="chip-grid" id="interestChips">
+            <label><input type="checkbox" value="premieres"><span>Big premieres</span></label>
+            <label><input type="checkbox" value="canadian"><span>Canadian cinema</span></label>
+            <label><input type="checkbox" value="south-asian"><span>South Asian cinema</span></label>
+            <label><input type="checkbox" value="emerging"><span>Emerging filmmakers</span></label>
+            <label><input type="checkbox" value="awards"><span>Awards contenders</span></label>
+            <label><input type="checkbox" value="midnight"><span>Midnight movies</span></label>
+            <label><input type="checkbox" value="documentary"><span>Documentaries</span></label>
+            <label><input type="checkbox" value="industry"><span>Industry events</span></label>
+            <label><input type="checkbox" value="future"><span>AI + future of film</span></label>
+            <label><input type="checkbox" value="hidden"><span>Hidden gems</span></label>
+          </div>
+        </fieldset>
+
+        <div class="builder-row">
+          <fieldset>
+            <legend>2. How much time?</legend>
+            <div class="radio-stack">
+              <label><input type="radio" name="time" value="one-day" checked><span>One day</span></label>
+              <label><input type="radio" name="time" value="weekend"><span>A weekend</span></label>
+              <label><input type="radio" name="time" value="several"><span>Several days</span></label>
+              <label><input type="radio" name="time" value="remote"><span>Following remotely</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>3. Pick your mode</legend>
+            <select id="modeSelect" name="mode">
+              <option value="essential">Essential TIFF</option>
+              <option value="insider">Industry insider</option>
+              <option value="awards">Awards watcher</option>
+              <option value="canadian">Canadian discovery</option>
+              <option value="future">Future of film</option>
+              <option value="surprise">Surprise me</option>
+            </select>
+            <button class="button primary full" type="submit">Build My TIFF</button>
+          </fieldset>
+        </div>
+      </form>
+
+      <div class="dashboard hidden" id="dashboard" aria-live="polite">
+        <div class="dashboard-topline">
+          <div>
+            <p class="eyebrow">Your festival path</p>
+            <h3 id="dashboardTitle">Essential TIFF</h3>
+          </div>
+          <button class="text-button" id="rebuildButton" type="button">Rebuild</button>
+        </div>
+        <p id="dashboardSummary"></p>
+        <div class="recommendation-grid" id="recommendationGrid"></div>
+      </div>
     </section>
-    <section class="stats">
-        <p id="stat-text"></p>
+
+    <section class="cut-section" id="cut">
+      <div class="section-shell">
+        <div class="section-heading inverse">
+          <p class="eyebrow">Editorial layer</p>
+          <h2>Mohit's Cut</h2>
+          <p>Not a list of everything. A point of view on what deserves attention and why.</p>
+        </div>
+        <div class="cut-grid" id="cutGrid"></div>
+      </div>
     </section>
-</main>
-<div id="login-modal" class="modal hidden">
-    <div class="modal-content">
-        <h2>Session Expired</h2>
-        <p>Your guest session has expired. Please log in to continue.</p>
-        <button onclick="resetSession()">Simulate Login</button>
-    </div>
-</div>
-<script src="script.js"></script>
+
+    <section class="section-shell radar-section" id="signals">
+      <div class="section-heading">
+        <p class="eyebrow">Festival Radar</p>
+        <h2>Watch the story around the screen.</h2>
+        <p>The useful TIFF guide tracks more than titles. It follows people, momentum, technology, culture and what may travel beyond the festival.</p>
+      </div>
+      <div class="radar-grid">
+        <article><span>01</span><h3>Canadian Breakouts</h3><p>Filmmakers, performers and producers moving from festival attention toward wider industry momentum.</p></article>
+        <article><span>02</span><h3>South Asian Lens</h3><p>Stories and creators reshaping how South Asian cinema is programmed, funded and discussed globally.</p></article>
+        <article><span>03</span><h3>The AI Question</h3><p>Where creative tools, labour, rights, provenance and audience trust collide with filmmaking.</p></article>
+        <article><span>04</span><h3>Streaming Afterlife</h3><p>The films most likely to find a larger audience after TIFF and what their acquisition paths signal.</p></article>
+      </div>
+    </section>
+
+    <section class="day-section section-shell">
+      <div class="day-copy">
+        <p class="eyebrow">Today by design</p>
+        <h2>A festival day with fewer bad decisions.</h2>
+        <p>Build a flexible route with a lead screening, one discovery, one conversation and enough breathing room to cross King Street without starring in your own survival thriller.</p>
+      </div>
+      <div class="timeline">
+        <div><time>10:00</time><p><strong>Signal Scan</strong><br>Review momentum, schedule changes and morning notes.</p></div>
+        <div><time>13:15</time><p><strong>Discovery Slot</strong><br>Choose one film outside your default taste.</p></div>
+        <div><time>17:30</time><p><strong>Mohit's Cut</strong><br>Priority screening or industry conversation.</p></div>
+        <div><time>22:45</time><p><strong>Late Shift</strong><br>Midnight energy, recap or tomorrow's rebuild.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <aside class="saved-drawer" id="savedDrawer" aria-hidden="true">
+    <div class="drawer-head"><h2>My TIFF</h2><button id="closeDrawer" type="button" aria-label="Close saved list">×</button></div>
+    <div id="savedList" class="saved-list"></div>
+    <button class="button ghost full" id="clearSaved" type="button">Clear saved list</button>
+  </aside>
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+  <footer>
+    <div class="brand"><span class="brand-mark">TIFF</span><span>BYD</span><small>2026</small></div>
+    <p>By Your Design. Independent editorial curation by Mohit Rajhans / @mohitsmovies.</p>
+    <p>Not affiliated with or endorsed by the Toronto International Film Festival.</p>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
